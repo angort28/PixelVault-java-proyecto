@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelVault | Juegos</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(180deg, #2b0033, #4b0055, #1a001f);
+            color:white;
+            min-height:100vh;
+            padding:40px;
+        }
+
+        .container{
+            max-width:1400px;
+            margin:auto;
+            background: rgba(255,255,255,0.05);
+            border-radius:25px;
+            padding:40px;
+            backdrop-filter: blur(10px);
+            box-shadow:0 0 20px rgba(0,0,0,0.5);
+        }
+
+        h1{
+            text-align:center;
+            font-size:70px;
+            color:#ff5fd7;
+            margin-bottom:10px;
+            text-shadow:0 0 20px #ff3dc8;
+        }
+
+        .subtitle{
+            text-align:center;
+            font-size:20px;
+            margin-bottom:50px;
+            color:#e0c8ff;
+        }
+
+        .games{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:#24002e;
+            border-radius:20px;
+            overflow:hidden;
+            transition:0.3s;
+            box-shadow:0 0 15px rgba(0,0,0,0.4);
+        }
+
+        .card:hover{
+            transform:translateY(-10px) scale(1.02);
+            box-shadow:0 0 25px #ff4fd8;
+        }
+
+        .card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:22px;
+        }
+
+        .card-content h2{
+            font-size:28px;
+            margin-bottom:10px;
+        }
+
+        .description{
+            font-size:18px;
+            color:#d8d8d8;
+            margin-bottom:20px;
+            line-height:1.5;
+        }
+
+        .btn{
+            display:block;
+            width:100%;
+            padding:15px;
+            border:none;
+            border-radius:15px;
+            background:#ff4fd8;
+            color:black;
+            font-size:22px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#ff8be8;
+            transform:scale(1.03);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>PixelVault</h1>
+
+        <p class="subtitle">
+            Explora los videojuegos más épicos del momento 🎮
+        </p>
+
+        <div class="games">
+
+            <!-- VALORANT -->
+            <div class="card">
+
+                <img src="/imagenes/valorant_logo.png" alt="Valorant">
+
+                <div class="card-content">
+
+                    <h2>Valorant</h2>
+
+                    <p class="description">
+                        Shooter táctico competitivo desarrollado por Riot Games.
+                    </p>
+
+                    <p>
+    Clicks: <span th:text="${juegos[0].clicks}"></span>
+</p>
+
+                    <form action="/click/Valorant" method="post">
+
+                        <button type="submit" class="btn"
+                        onclick="window.open('https://playvalorant.com/', '_blank')">
+                            Descargar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- LEAGUE OF LEGENDS -->
+            <div class="card">
+
+                <img src="/imagenes/league_of_legends.png" alt="League of Legends">
+
+                <div class="card-content">
+
+                    <h2>League of Legends</h2>
+
+                    <p class="description">
+                        El MOBA más tóxico y divertido de la galaxia
+                    </p>
+
+                    <p>
+    Clicks: <span th:text="${juegos[1].clicks}"></span>
+</p>
+
+                    <form action="/click/League%20of%20Legends" method="post">
+
+                        <button type="submit" class="btn"
+                        onclick="window.open('https://www.leagueoflegends.com/es-es/', '_blank')">
+                            Jugar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- MINECRAFT -->
+            <div class="card">
+
+                <img src="/imagenes/minecraft.png" alt="Minecraft">
+
+                <div class="card-content">
+
+                    <h2>Minecraft</h2>
+
+                    <p class="description">
+                        Construye, explora y sobrevive en un mundo infinito.
+                    </p>
+                    <p>
+    Clicks: <span th:text="${juegos[2].clicks}"></span>
+</p>
+
+                    <form action="/click/Minecraft" method="post">
+
+                        <button type="submit" class="btn"
+                        onclick="window.open('https://www.minecraft.net/es-es', '_blank')">
+                            Explorar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- FORTNITE -->
+            <div class="card">
+
+                <img src="/imagenes/Fortnite-Logo.png" alt="Fortnite">
+
+                <div class="card-content">
+
+                    <h2>Fortnite</h2>
+
+                    <p class="description">
+                        Battle royale con eventos locos y skins infinitas.
+                    </p>
+
+                    <p>
+    Clicks: <span th:text="${juegos[3].clicks}"></span>
+</p>
+
+                    <form action="/click/Fortnite" method="post">
+
+                        <button type="submit" class="btn"
+                        onclick="window.open('https://www.fortnite.com/', '_blank')">
+                            Descargar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- GTA V -->
+            <div class="card">
+
+                <img src="/imagenes/gta_v_logo.png" alt="GTA V">
+
+                <div class="card-content">
+
+                    <h2>GTA V</h2>
+
+                    <p class="description">
+                        Crimen, caos y carros caros en Los Santos.
+                    </p>
+
+                    <p>
+    Clicks: <span th:text="${juegos[4].clicks}"></span>
+</p>
+
+                    <form action="/click/GTA%20V" method="post">
+
+                        <button type="submit" class="btn"
+                        onclick="window.open('https://www.rockstargames.com/gta-v', '_blank')">
+                            Jugar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- CYBERPUNK -->
+            <div class="card">
+
+                <img src="/imagenes/cyberpunk_logo.png" alt="Cyberpunk">
+
+                <div class="card-content">
+
+                    <h2>Cyberpunk 2077</h2>
+
+                    <p class="description">
+                        RPG futurista lleno de neones y caos tecnológico.
+                    </p>
+
+                    <p>
+    Clicks: <span th:text="${juegos[5].clicks}"></span>
+</p>
+
+                    <form action="/click/Cyberpunk%202077" method="post">
+
+                        <button type="submit" class="btn"
+                        onclick="window.open('https://www.cyberpunk.net/', '_blank')">
+                            Explorar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- CLUB PENGUIN -->
+            <div class="card">
+
+                <img src="/imagenes/club_penguin.png" alt="Club Penguin">
+
+                <div class="card-content">
+
+                    <h2>Club Penguin</h2>
+
+                    <p class="description">
+                        El juego que nos dio infancia y pingüinos traumados 
+                    </p>
+
+                    <p>
+    Clicks: <span th:text="${juegos[6].clicks}"></span>
+</p>
+
+                    <form action="/click/Club%20Penguin" method="post">
+
+                        <button type="submit" class="btn"
+                        onclick="window.open('https://newcp.net/es/', '_blank')">
+                            Entrar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- MUNDO GATURRO -->
+            <div class="card">
+
+                <img src="/imagenes/mundo_gaturro.png" alt="Mundo Gaturro">
+
+                <div class="card-content">
+
+                    <h2>Mundo Gaturro</h2>
+
+                    <p class="description">
+                        Moda, mascotas y caos infantil latinoamericano .
+                    </p>
+
+                    <p>
+    Clicks: <span th:text="${juegos[7].clicks}"></span>
+</p>
+
+                    <form action="/click/Mundo%20Gaturro" method="post">
+
+                        <button type="submit" class="btn"
+                        onclick="window.open('https://www.mundogaturro.com/', '_blank')">
+                            Jugar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+

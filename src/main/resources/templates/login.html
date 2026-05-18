@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PixelVault Login</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg,#140014,#2b0a3d,#4b0f6b);
+            overflow:hidden;
+            position:relative;
+        }
+
+        /* Glow fondo */
+
+        body::before{
+            content:'';
+            position:absolute;
+            width:500px;
+            height:500px;
+            background:#ff4fd8;
+            border-radius:50%;
+            filter:blur(180px);
+            top:-100px;
+            left:-100px;
+            opacity:0.5;
+        }
+
+        body::after{
+            content:'';
+            position:absolute;
+            width:500px;
+            height:500px;
+            background:#ff66ff;
+            border-radius:50%;
+            filter:blur(180px);
+            bottom:-100px;
+            right:-100px;
+            opacity:0.5;
+        }
+
+        .login-container{
+            position:relative;
+            width:420px;
+            padding:40px;
+            border-radius:25px;
+            background:rgba(201, 197, 197, 0.08);
+            backdrop-filter:blur(12px);
+            border:1px solid rgba(255,255,255,0.1);
+            box-shadow:0 0 40px rgba(0,0,0,0.5);
+            text-align:center;
+            z-index:1;
+        }
+
+        .logo{
+            font-size:60px;
+            margin-bottom:10px;
+        }
+
+        h1{
+            color:#ff4fd8;
+            margin-bottom:10px;
+            font-size:55px;
+            text-shadow:0 0 15px #ff4fd8;
+        }
+
+        .subtitle{
+            color:#d9d9d9;
+            margin-bottom:35px;
+            font-size:18px;
+        }
+
+        .input-group{
+            text-align:left;
+            margin-bottom:25px;
+        }
+
+        .input-group label{
+            color:white;
+            display:block;
+            margin-bottom:10px;
+            font-size:18px;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:15px;
+            background:#1a1a1a;
+            color:white;
+            font-size:16px;
+            outline:none;
+            transition:0.3s;
+        }
+
+        .input-group input:focus{
+            border:2px solid #ff4fd8;
+            box-shadow:0 0 15px #ff4fd8;
+        }
+
+        .login-btn{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:15px;
+            background: linear-gradient(90deg,#ff4fd8,#ff8cf5);
+            color:black;
+            font-size:22px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        .login-btn:hover{
+            transform:scale(1.03);
+            box-shadow:0 0 25px #ff4fd8;
+        }
+
+        .register{
+    margin-top:25px;
+    font-size:18px;
+    color:white !important;
+}
+
+.register a{
+    color:#ff7be5 !important;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.register a:hover{
+    color:#ff4fd8 !important;
+    text-shadow:0 0 10px #ff4fd8;
+}
+
+        .footer{
+            margin-top:35px;
+            color:#fdfdfd;
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">🎮</div>
+
+        <h1>PixelVault</h1>
+
+        <p class="subtitle">
+            Enter the ultimate gaming universe
+        </p>
+
+        <form action="/login" method="post">
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <input type="text"
+                       name="username"
+                       placeholder="Enter your username"
+                       required>
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+
+            </div>
+
+            <button class="login-btn" type="submit">
+                LOGIN
+            </button>
+
+        </form>
+
+       <div class="register-link">
+    ¿No tienes cuenta?
+    <a href="/register">Regístrate</a>
+</div>
+
+        <div class="footer">
+            ⚡ Developed by Angie Natalia Ortiz
+        </div>
+
+    </div>
+
+</body>
+</html>
